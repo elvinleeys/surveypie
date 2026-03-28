@@ -1,18 +1,16 @@
-import React from 'react';
 import styled from 'styled-components';
 
+import useCurrentAnswer from '../../hooks/useCurrentAnswer';
+import useCurrentQuestion from '../../hooks/useCurrentQuestion';
 import ActionButtons from '../ActionButtons';
 import Body from '../Body';
 import Desc from '../Desc';
 import Title from '../Title';
 
-const QuestionBox = ({
-  question,
-  questionsLength,
-  step,
-  answer,
-  setAnswer,
-}) => {
+const QuestionBox = () => {
+  const [answer, setAnswer] = useCurrentAnswer();
+  const question = useCurrentQuestion();
+
   return (
     <QuestionBoxWrapper>
       <Title>{question.title}</Title>
@@ -23,7 +21,7 @@ const QuestionBox = ({
         setAnswer={setAnswer}
         options={question.options}
       />
-      <ActionButtons questionsLength={questionsLength} step={step} />
+      <ActionButtons />
     </QuestionBoxWrapper>
   );
 };
