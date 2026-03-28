@@ -1,10 +1,14 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 
+import useStep from '../../hooks/useStep';
+import questionsLengthState from '../../store/questions/questionsLengthState';
 import Button from '../Button';
 
-const ActionButtons = ({ questionsLength, step }) => {
+const ActionButtons = () => {
+  const step = useStep();
+  const questionsLength = questionsLengthState;
+
   const isLast = questionsLength - 1 === step;
   const navigate = useNavigate();
 
